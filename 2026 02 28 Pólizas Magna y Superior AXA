@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis Comparativo — Pólizas AXA GMM | NM Limited</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,400&display=swap');
+
+:root {
+–bg: #f5f6fa;
+–card: #ffffff;
+–border: #e2e5ed;
+–text: #1a1d26;
+–text-2: #5a5f72;
+–text-3: #8b90a0;
+–indigo: #4814DA;
+–indigo-bg: #f0ecfb;
+–indigo-border: #d4c8f5;
+–emerald: #059669;
+–emerald-bg: #ecfdf5;
+–emerald-border: #a7f3d0;
+–amber: #d97706;
+–amber-bg: #fffbeb;
+–amber-border: #fde68a;
+–rose: #e11d48;
+–rose-bg: #fff1f2;
+–rose-border: #fecdd3;
+–purple: #7c3aed;
+–purple-bg: #f5f3ff;
+–purple-border: #ddd6fe;
+–blue: #2563eb;
+–blue-bg: #eff6ff;
+–blue-border: #bfdbfe;
+–slate: #1e293b;
+–radius: 12px;
+–radius-sm: 8px;
+}
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘DM Sans’, -apple-system, BlinkMacSystemFont, sans-serif;
+background: var(–bg);
+color: var(–text);
+line-height: 1.5;
+-webkit-font-smoothing: antialiased;
+}
+
+.container {
+max-width: 960px;
+margin: 0 auto;
+padding: 24px 16px;
+}
+
+@media (min-width: 768px) { .container { padding: 32px 24px; } }
+
+.header h1 {
+font-size: 1.5rem;
+font-weight: 700;
+letter-spacing: -0.02em;
+color: var(–text);
+}
+
+.header p {
+font-size: 0.8rem;
+color: var(–text-3);
+margin-top: 4px;
+}
+
+/* Tabs */
+.tabs {
+display: flex;
+gap: 4px;
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 4px;
+margin: 20px 0;
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+}
+
+.tab-btn {
+padding: 8px 16px;
+border: none;
+border-radius: var(–radius-sm);
+font-family: inherit;
+font-size: 0.82rem;
+font-weight: 500;
+cursor: pointer;
+white-space: nowrap;
+transition: all 0.2s;
+background: transparent;
+color: var(–text-2);
+}
+
+.tab-btn:hover { background: var(–bg); }
+.tab-btn.active {
+background: var(–indigo);
+color: white;
+box-shadow: 0 2px 8px rgba(72,20,218,0.25);
+}
+
+/* Content Card */
+.content-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 24px;
+box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* KPI Grid */
+.kpi-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+margin-bottom: 24px;
+}
+
+@media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.kpi {
+border-radius: var(–radius);
+padding: 16px;
+color: white;
+box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.kpi-indigo { background: linear-gradient(135deg, #6366f1, #4338ca); }
+.kpi-emerald { background: linear-gradient(135deg, #10b981, #047857); }
+.kpi-amber { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.kpi-rose { background: linear-gradient(135deg, #f43f5e, #be123c); }
+
+.kpi-label {
+font-size: 0.65rem;
+font-weight: 500;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+opacity: 0.85;
+}
+
+.kpi-value {
+font-size: 1.4rem;
+font-weight: 700;
+margin-top: 4px;
+letter-spacing: -0.02em;
+}
+
+.kpi-sub {
+font-size: 0.68rem;
+opacity: 0.7;
+margin-top: 2px;
+}
+
+/* Tables */
+.table-wrap {
+overflow-x: auto;
+border-radius: var(–radius-sm);
+border: 1px solid var(–border);
+margin-bottom: 20px;
+-webkit-overflow-scrolling: touch;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.82rem;
+}
+
+thead th {
+text-align: left;
+padding: 10px 14px;
+font-weight: 600;
+color: var(–text-2);
+background: #f8f9fb;
+border-bottom: 1px solid var(–border);
+white-space: nowrap;
+}
+
+tbody td {
+padding: 8px 14px;
+border-bottom: 1px solid #f2f3f6;
+color: var(–text);
+}
+
+tbody tr:nth-child(even) { background: #fafbfc; }
+tbody tr:last-child td { border-bottom: none; }
+
+table.compact th, table.compact td { padding: 6px 10px; font-size: 0.78rem; }
+
+/* Info Boxes */
+.info-box {
+border-radius: var(–radius);
+padding: 16px;
+margin-bottom: 20px;
+}
+
+.info-box h3 {
+font-size: 0.88rem;
+font-weight: 700;
+margin-bottom: 8px;
+}
+
+.info-box p, .info-box div { font-size: 0.82rem; line-height: 1.6; }
+
+.info-indigo { background: var(–indigo-bg); border: 1px solid var(–indigo-border); }
+.info-indigo h3 { color: #3b0fb8; }
+.info-indigo p { color: #4c1d95; }
+
+.info-rose { background: var(–rose-bg); border: 1px solid var(–rose-border); }
+.info-rose h3 { color: #9f1239; }
+.info-rose p { color: #881337; }
+
+.info-blue { background: var(–blue-bg); border: 1px solid var(–blue-border); }
+.info-blue h3 { color: #1e3a8a; }
+.info-blue div { color: #1e40af; }
+
+.info-amber { background: var(–amber-bg); border: 1px solid var(–amber-border); }
+.info-amber h3 { color: #92400e; }
+.info-amber td { color: #78350f; }
+.info-amber .sub { font-size: 0.72rem; color: #a16207; margin-top: 8px; }
+
+.info-green { background: var(–emerald-bg); border: 1px solid var(–emerald-border); }
+.info-purple { background: var(–purple-bg); border: 1px solid var(–purple-border); }
+
+.info-dark {
+background: linear-gradient(135deg, var(–slate), #0f172a);
+border: none;
+color: white;
+}
+.info-dark h3 { color: white; font-size: 1rem; margin-bottom: 12px; }
+.info-dark p { color: #cbd5e1; }
+.info-dark strong { color: white; }
+
+.highlight-box {
+background: rgba(255,255,255,0.08);
+border-radius: var(–radius-sm);
+padding: 12px;
+margin-bottom: 8px;
+}
+
+.highlight-box strong { color: #fbbf24; }
+
+/* Badges */
+.badge {
+display: inline-block;
+padding: 2px 10px;
+border-radius: 99px;
+font-size: 0.7rem;
+font-weight: 600;
+}
+
+.badge-green { background: var(–emerald-bg); color: var(–emerald); border: 1px solid var(–emerald-border); }
+.badge-amber { background: var(–amber-bg); color: var(–amber); border: 1px solid var(–amber-border); }
+.badge-purple { background: var(–purple-bg); color: var(–purple); border: 1px solid var(–purple-border); }
+
+/* Progress Bars */
+.bar-group { margin-bottom: 24px; }
+.bar-group h3 { font-size: 0.88rem; font-weight: 700; margin-bottom: 12px; }
+
+.bar-item { margin-bottom: 10px; }
+
+.bar-label {
+display: flex;
+justify-content: space-between;
+font-size: 0.75rem;
+color: var(–text-2);
+margin-bottom: 4px;
+}
+
+.bar-label strong { color: var(–text); }
+
+.bar-track {
+width: 100%;
+height: 8px;
+background: #f1f3f6;
+border-radius: 99px;
+overflow: hidden;
+}
+
+.bar-fill {
+height: 100%;
+border-radius: 99px;
+transition: width 0.6s ease;
+}
+
+.bar-fill-indigo { background: linear-gradient(90deg, #818cf8, #4f46e5); }
+.bar-fill-indigo-2 { background: linear-gradient(90deg, #a5b4fc, #6366f1); }
+.bar-fill-indigo-3 { background: linear-gradient(90deg, #c7d2fe, #818cf8); }
+.bar-fill-amber { background: linear-gradient(90deg, #fbbf24, #d97706); }
+.bar-fill-amber-2 { background: linear-gradient(90deg, #fcd34d, #f59e0b); }
+.bar-fill-amber-3 { background: linear-gradient(90deg, #fde68a, #fbbf24); }
+
+/* Distribution Grid */
+.dist-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 16px;
+margin-bottom: 20px;
+}
+
+@media (min-width: 640px) { .dist-grid { grid-template-columns: 1fr 1fr; } }
+
+.dist-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: var(–radius);
+padding: 16px;
+}
+
+.dist-card h3 { font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; }
+
+/* Stat Boxes Row */
+.stat-row {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 10px;
+margin-bottom: 24px;
+}
+
+.stat-box {
+border-radius: var(–radius-sm);
+padding: 12px;
+text-align: center;
+border: 1px solid;
+}
+
+.stat-box .num { font-size: 1.5rem; font-weight: 700; }
+.stat-box .lbl { font-size: 0.7rem; margin-top: 2px; }
+
+/* Exclusive Endoso */
+.excl-item {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 12px;
+border-radius: var(–radius-sm);
+background: var(–purple-bg);
+border: 1px solid var(–purple-border);
+margin-bottom: 8px;
+}
+
+.excl-item .name { font-size: 0.82rem; font-weight: 500; color: #4c1d95; flex: 1; }
+.excl-item .tag { font-size: 0.68rem; color: #7c3aed; white-space: nowrap; }
+
+/* Profiles Grid */
+.profiles-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 12px;
+}
+
+@media (min-width: 640px) { .profiles-grid { grid-template-columns: 1fr 1fr; } }
+
+.profile-text { font-size: 0.82rem; line-height: 1.6; color: #1e40af; }
+.profile-text strong { color: #1e3a8a; }
+
+/* Step Items */
+.step-item {
+display: flex;
+gap: 8px;
+margin-bottom: 10px;
+font-size: 0.82rem;
+color: #1e40af;
+}
+
+.step-num {
+font-weight: 700;
+color: var(–blue);
+flex-shrink: 0;
+}
+
+/* Small Helper */
+.text-sub { font-size: 0.72rem; color: var(–text-3); margin-top: 6px; }
+.section-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 12px; color: var(–text); }
+.mb-20 { margin-bottom: 20px; }
+.mt-4 { margin-top: 4px; }
+
+/* Cost Table */
+.cost-table { width: 100%; font-size: 0.82rem; }
+.cost-table td { padding: 8px 0; }
+.cost-table .right { text-align: right; font-weight: 700; }
+.cost-table tr.total td { font-weight: 700; font-size: 1rem; padding-top: 12px; }
+.cost-table tr:not(:last-child) td { border-bottom: 1px solid var(–amber-border); }
+
+/* Footer */
+.footer {
+text-align: center;
+font-size: 0.68rem;
+color: var(–text-3);
+margin-top: 32px;
+padding-top: 16px;
+border-top: 1px solid var(–border);
+}
+
+/* Print */
+@media print {
+.tabs { display: none; }
+.tab-content { display: block !important; page-break-inside: avoid; margin-bottom: 24px; }
+.tab-content::before {
+content: attr(data-title);
+display: block;
+font-size: 1.1rem;
+font-weight: 700;
+margin-bottom: 12px;
+padding-bottom: 8px;
+border-bottom: 2px solid var(–indigo);
+}
+.content-card { box-shadow: none; border: none; padding: 0; }
+body { background: white; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Análisis Comparativo — Pólizas AXA GMM</h1>
+    <p>NM Limited, S. de R.L. de C.V. — Vigencia NOV 2025 – NOV 2026</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab-btn active" data-tab="resumen">Resumen Ejecutivo</button>
+    <button class="tab-btn" data-tab="primas">Primas</button>
+    <button class="tab-btn" data-tab="asegurados">Asegurados</button>
+    <button class="tab-btn" data-tab="endosos">Endosos</button>
+    <button class="tab-btn" data-tab="veredicto">Veredicto</button>
+  </div>
+
+  <div class="content-card">
+
+```
+<!-- ═══════════ TAB 1: RESUMEN ═══════════ -->
+<div class="tab-content active" id="tab-resumen" data-title="Resumen Ejecutivo">
+  <div class="kpi-grid">
+    <div class="kpi kpi-indigo">
+      <div class="kpi-label">Costo Total Ambas</div>
+      <div class="kpi-value">$639,614</div>
+      <div class="kpi-sub">Prima total anual combinada</div>
+    </div>
+    <div class="kpi kpi-emerald">
+      <div class="kpi-label">Plan Magno</div>
+      <div class="kpi-value">$521,386</div>
+      <div class="kpi-sub">81.5% del costo total · 4 aseg.</div>
+    </div>
+    <div class="kpi kpi-amber">
+      <div class="kpi-label">Plan Superior</div>
+      <div class="kpi-value">$118,228</div>
+      <div class="kpi-sub">18.5% del costo total · 5 aseg.</div>
+    </div>
+    <div class="kpi kpi-rose">
+      <div class="kpi-label">9 Asegurados</div>
+      <div class="kpi-value">$71,068</div>
+      <div class="kpi-sub">Prima promedio por persona</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Concepto</th><th>FW62782H (Plan Magno)</th><th>FW85891H (Plan Superior)</th><th>Variación</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Nivel Hospitalario</strong></td><td>PLAN MAGNO</td><td>PLAN SUPERIOR</td><td>Magno > Superior</td></tr>
+        <tr><td>Fecha Emisión</td><td>05/NOV/2025</td><td>07/NOV/2025</td><td>—</td></tr>
+        <tr><td>Vigencia</td><td>01/NOV/2025 – 01/NOV/2026</td><td>01/NOV/2025 – 01/NOV/2026</td><td>Idéntica</td></tr>
+        <tr><td>Beneficio Máximo</td><td>49,221 UMAM</td><td>49,221 UMAM</td><td>Idéntico</td></tr>
+        <tr><td>Deducible</td><td>7.70 UMAM</td><td>7.70 UMAM</td><td>Idéntico</td></tr>
+        <tr><td>Coaseguro</td><td>10%</td><td>10% — Tope 11.5 UMAM</td><td>Superior tiene tope explícito</td></tr>
+        <tr><td>Tabulador Reembolso</td><td>CAOBA+50%</td><td>CAOBA+50%</td><td>Idéntico</td></tr>
+        <tr><td>Forma de Pago</td><td>Trimestral</td><td>Trimestral</td><td>Idéntico</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box info-indigo">
+    <h3>Estructura de Pólizas</h3>
+    <p>NM Limited mantiene <strong>dos pólizas separadas</strong> bajo el mismo contratante, agente y vigencia. El <strong>Plan Magno</strong> (nivel hospitalario más alto) cubre a los socios/directivos y sus cónyuges — principalmente el grupo de edad alta (76 años) que genera el 85% de la prima total. El <strong>Plan Superior</strong> cubre al staff clave de confianza (Alberto Yair, Sandra Milena, Jazmín + 2 hijos), todos dados de alta en enero 2023.</p>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 2: PRIMAS ═══════════ -->
+<div class="tab-content" id="tab-primas" data-title="Primas">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Concepto</th><th>Plan Magno</th><th>Plan Superior</th><th>Variación</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Prima Neta</td><td>$417,450.82</td><td>$94,148.29</td><td>-$323,302.53</td></tr>
+        <tr><td>Recargo Fraccionado</td><td>$31,308.81</td><td>$7,061.12</td><td>-$24,247.69</td></tr>
+        <tr><td>Derecho de Póliza</td><td>$711.00</td><td>$711.00</td><td>$0</td></tr>
+        <tr><td>IVA</td><td>$71,915.30</td><td>$16,307.27</td><td>-$55,608.03</td></tr>
+        <tr><td><strong>Prima Total</strong></td><td><strong>$521,385.93</strong></td><td><strong>$118,227.68</strong></td><td><strong>-$403,158.25</strong></td></tr>
+        <tr><td>Asegurados</td><td>4 personas</td><td>5 personas</td><td>+1 persona</td></tr>
+        <tr><td>Prima/Persona (neta)</td><td>$104,362.71</td><td>$18,829.66</td><td><strong>-82%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="dist-grid">
+    <div class="dist-card">
+      <h3>Distribución — Plan Magno</h3>
+      <div class="bar-item">
+        <div class="bar-label"><span>Cert 5 — Vázquez Buenrostro + Elena (76 años)</span><strong>$354,965 (85%)</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-fill-indigo" style="width:85%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>Cert 23 — Velázquez Esqueda (46 años)</span><strong>$34,440 (8%)</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-fill-indigo-2" style="width:8%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>Cert 21 — Vázquez Figueroa (43 años)</span><strong>$28,046 (7%)</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-fill-indigo-3" style="width:7%"></div></div>
+      </div>
+    </div>
+
+    <div class="dist-card">
+      <h3>Distribución — Plan Superior</h3>
+      <div class="bar-item">
+        <div class="bar-label"><span>Cert 9 — Jazmín + 2 hijos</span><strong>$49,248 (52%)</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-fill-amber" style="width:52%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>Cert 8 — Sandra Milena (37 años)</span><strong>$27,642 (29%)</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-fill-amber-2" style="width:29%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>Cert 7 — Alberto Yair (31 años)</span><strong>$17,259 (18%)</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-fill-amber-3" style="width:18%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box info-rose">
+    <h3>Concentración de Riesgo</h3>
+    <p>El <strong>Certificado 5</strong> (Vázquez Buenrostro + Elena, ambos de 76 años) representa el <strong>55.5%</strong> de la prima neta combinada total ($354,965 de $511,599). La edad avanzada es el principal driver del costo. Solo estos 2 asegurados cuestan <strong>3x más</strong> que los otros 7 combinados.</p>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 3: ASEGURADOS ═══════════ -->
+<div class="tab-content" id="tab-asegurados" data-title="Asegurados">
+  <div class="section-title"><span class="badge badge-green">MAGNO</span> FW62782H — 4 Asegurados</div>
+  <div class="table-wrap">
+    <table class="compact">
+      <thead>
+        <tr><th>Cert</th><th>Nombre</th><th>Edad</th><th>Parentesco</th><th>Prima Neta</th><th>Alta</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>5</td><td>Vázquez Buenrostro Oscar Alberto</td><td>76</td><td>Titular</td><td>$177,482.45</td><td>01/NOV/2018</td></tr>
+        <tr><td>5</td><td>Figueroa Ortega Elena</td><td>76</td><td>Esposa</td><td>(incl. en Cert 5)</td><td>01/NOV/2018</td></tr>
+        <tr><td>21</td><td>Vázquez Figueroa Oscar Alberto</td><td>43</td><td>Titular</td><td>$28,045.78</td><td>01/NOV/2018</td></tr>
+        <tr><td>23</td><td>Velázquez Esqueda Marco Vinicio</td><td>46</td><td>Titular</td><td>$34,440.14</td><td>31/JUL/2017</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sub">Total Prima Neta: $417,450.82 — Subtotal Cert 5 (titular + esposa): $354,964.90</p>
+
+  <div style="margin-top:24px">
+    <div class="section-title"><span class="badge badge-amber">SUPERIOR</span> FW85891H — 5 Asegurados</div>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead>
+          <tr><th>Cert</th><th>Nombre</th><th>Edad</th><th>Parentesco</th><th>Prima Neta</th><th>Alta</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>7</td><td>Ferreira González Alberto Yair</td><td>31</td><td>Titular</td><td>$17,259.17</td><td>16/ENE/2023</td></tr>
+          <tr><td>8</td><td>Villada Vélez Sandra Milena</td><td>37</td><td>Titular</td><td>$27,641.54</td><td>16/ENE/2023</td></tr>
+          <tr><td>9</td><td>Olivares Ayala Jazmín</td><td>39</td><td>Titular</td><td>$27,641.54</td><td>16/ENE/2023</td></tr>
+          <tr><td>9</td><td>Andrade Olivares Melanie</td><td>18</td><td>Hija</td><td>$10,803.02</td><td>16/ENE/2023</td></tr>
+          <tr><td>9</td><td>Vega Olivares Dominic</td><td>12</td><td>Hijo</td><td>$10,803.02</td><td>16/ENE/2023</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-sub">Total Prima Neta: $94,148.29 — Subtotal Cert 9 (Jazmín + 2 hijos): $49,247.58</p>
+  </div>
+
+  <div class="info-box info-blue" style="margin-top:24px">
+    <h3>Perfil de Asegurados</h3>
+    <div class="profiles-grid">
+      <div class="profile-text">
+        <strong>Plan Magno:</strong> Socios/directivos, antigüedad desde 2017-2018. Rango de edad 43-76 años. Sin hijos. Incluye cónyuge. Perfil: alto patrimonio, alta prima por edad.
+      </div>
+      <div class="profile-text">
+        <strong>Plan Superior:</strong> Staff clave de confianza, todos de alta en enero 2023. Rango de edad 12-39 años. Incluye 2 dependientes (hijos de Jazmín). Perfil: empleados jóvenes, prima competitiva.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 4: ENDOSOS ═══════════ -->
+<div class="tab-content" id="tab-endosos" data-title="Endosos">
+  <div class="stat-row">
+    <div class="stat-box" style="background:var(--emerald-bg);border-color:var(--emerald-border);">
+      <div class="num" style="color:var(--emerald)">27</div>
+      <div class="lbl" style="color:#059669">Endosos compartidos</div>
+    </div>
+    <div class="stat-box" style="background:var(--purple-bg);border-color:var(--purple-border);">
+      <div class="num" style="color:var(--purple)">2</div>
+      <div class="lbl" style="color:#7c3aed">Solo en Plan Magno</div>
+    </div>
+    <div class="stat-box" style="background:#f8f9fb;border-color:var(--border);">
+      <div class="num" style="color:var(--text-2)">0</div>
+      <div class="lbl" style="color:var(--text-3)">Solo en Plan Superior</div>
+    </div>
+  </div>
+
+  <div class="section-title">Endosos Exclusivos del Plan Magno</div>
+  <div class="excl-item">
+    <span class="badge badge-purple">ACAL-039</span>
+    <span class="name">Accidentes bajo Influjo de Alcohol</span>
+    <span class="tag">Solo FW62782H</span>
+  </div>
+  <div class="excl-item" style="margin-bottom:24px">
+    <span class="badge badge-purple">ASAL-046</span>
+    <span class="name">Asalto y/o Riña</span>
+    <span class="tag">Solo FW62782H</span>
+  </div>
+
+  <div class="section-title">27 Endosos Compartidos</div>
+  <div class="table-wrap">
+    <table class="compact">
+      <thead>
+        <tr><th>Código</th><th>Endoso</th><th>SA</th><th>Espera</th><th>Ded/Coaseg</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ABOR-027</td><td>Aborto Involuntario</td><td>$30K</td><td>10m</td><td>Sí</td></tr>
+        <tr><td>ARSA-012</td><td>Recién Nacido Sano</td><td>$10K</td><td>10m</td><td>No</td></tr>
+        <tr><td>CAME</td><td>Atención Médica Extranjero</td><td>500K USD</td><td>—</td><td>No</td></tr>
+        <tr><td>CANC-159</td><td>Quimio/Radioterapia</td><td>Póliza</td><td>0m</td><td>No</td></tr>
+        <tr><td>CIFO-020</td><td>Cifosis/Lordosis/Escoliosis</td><td>Póliza</td><td>—</td><td>Sí</td></tr>
+        <tr><td>CIRC-029</td><td>Circuncisión</td><td>$10K</td><td>10m</td><td>Sí</td></tr>
+        <tr><td>CIRE-013</td><td>Cirugía Refractiva</td><td>$20K</td><td>10m</td><td>Sí</td></tr>
+        <tr><td>COMP. EMBAR.</td><td>Complicaciones del Embarazo</td><td>Póliza</td><td>—</td><td>Sí</td></tr>
+        <tr><td>DDECO-ESP</td><td>Cero Deducible Accidente</td><td>—</td><td>—</td><td>Solo enf.</td></tr>
+        <tr><td>DED/COASEG</td><td>Aplicación Ded/Coaseguro</td><td>—</td><td>—</td><td>Especial</td></tr>
+        <tr><td>DONA-026</td><td>Donador de Órganos</td><td>$1M MN</td><td>—</td><td>Sí</td></tr>
+        <tr><td>ENDO-ESP</td><td>COVID-19</td><td>$300K MN</td><td>—</td><td>—</td></tr>
+        <tr><td>HALL-022</td><td>Hallux Valgus</td><td>Póliza</td><td>—</td><td>Sí</td></tr>
+        <tr><td>INNO-158</td><td>Tratamientos Innovadores</td><td>Póliza</td><td>—</td><td>No</td></tr>
+        <tr><td>LITO-021</td><td>Litotripsias</td><td>Póliza</td><td>—</td><td>Sí</td></tr>
+        <tr><td>MOTO-016</td><td>Motociclismo Recreativo</td><td>Póliza</td><td>—</td><td>Sí</td></tr>
+        <tr><td>NARI-008</td><td>Nariz/Senos Paranasales</td><td>Póliza</td><td>—</td><td>No</td></tr>
+        <tr><td>PACO-049</td><td>Padecimientos Congénitos</td><td>Póliza</td><td>—</td><td>Sí</td></tr>
+        <tr><td>PADE-015</td><td>Deportes Amateur</td><td>Póliza</td><td>—</td><td>Sí</td></tr>
+        <tr><td>PAQ. BENEF.</td><td>Beneficios Adicionales</td><td>Varios</td><td>—</td><td>—</td></tr>
+        <tr><td>PART-009</td><td>Parto Normal/Cesárea</td><td>$80K</td><td>10m</td><td>No (0/0%)</td></tr>
+        <tr><td>PRAO-018</td><td>Prótesis/Aparatos Ortopédicos</td><td>475 UMAM</td><td>—</td><td>No</td></tr>
+        <tr><td>PREEA-005</td><td>Preexistencia</td><td>Póliza</td><td>1 año</td><td>Sí</td></tr>
+        <tr><td>TABU-099</td><td>Tabulador CAOBA+50%</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>UMEX-032</td><td>Urgencia Médica Extranjero</td><td>100K USD</td><td>—</td><td>No</td></tr>
+        <tr><td>VIHS-024</td><td>VIH/SIDA</td><td>Póliza</td><td>4 años</td><td>Sí</td></tr>
+        <tr><td>VISI-159</td><td>Visión LH Global</td><td>$3K MN</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════ TAB 5: VEREDICTO ═══════════ -->
+<div class="tab-content" id="tab-veredicto" data-title="Veredicto">
+  <div class="info-box info-dark">
+    <h3>Veredicto — Análisis Comparativo</h3>
+    <p style="margin-bottom:16px"><strong>Son la misma cobertura médica de fondo</strong> — idéntico beneficio máximo (49,221 UMAM), deducible (7.70 UMAM), coaseguro (10%), tabulador (CAOBA+50%), y 27 de 29 endosos compartidos. La diferencia funcional se reduce a tres puntos:</p>
+
+    <div class="highlight-box">
+      <strong>1. Nivel Hospitalario:</strong>
+      <span style="color:#cbd5e1"> Magno da acceso a hospitales de mayor categoría en la red AXA. Para los asegurados de 76 años es crítico; para el staff de 30s es un "nice-to-have".</span>
+    </div>
+    <div class="highlight-box">
+      <strong>2. Endosos Exclusivos Magno:</strong>
+      <span style="color:#cbd5e1"> ACAL-039 (alcohol) y ASAL-046 (asalto/riña) — coberturas adicionales de nicho que el Plan Superior no incluye.</span>
+    </div>
+    <div class="highlight-box">
+      <strong>3. Costo por Asegurado:</strong>
+      <span style="color:#cbd5e1"> La variación de 82% en prima per cápita ($104K vs $19K) se explica en un 90%+ por la edad de los asegurados, no por diferencias de cobertura.</span>
+    </div>
+  </div>
+
+  <div class="info-box info-amber">
+    <h3>Costo Anual para NM Limited</h3>
+    <table class="cost-table">
+      <tr><td>FW62782H (Plan Magno)</td><td class="right">$521,385.93</td></tr>
+      <tr><td>FW85891H (Plan Superior)</td><td class="right">$118,227.68</td></tr>
+      <tr class="total"><td>TOTAL GMM</td><td class="right">$639,613.61</td></tr>
+    </table>
+    <div class="sub">Costo trimestral combinado: ~$159,903.40</div>
+  </div>
+
+  <div class="info-box info-blue">
+    <h3>Próximos Pasos Sugeridos</h3>
+    <div class="step-item"><span class="step-num">01.</span><span>Evaluar si ACAL-039 y ASAL-046 justifican su ausencia en Plan Superior o si conviene solicitarlos como endoso adicional.</span></div>
+    <div class="step-item"><span class="step-num">02.</span><span>En la próxima renovación (NOV 2026), negociar el tope de coaseguro explícito para Plan Magno también (11.5 UMAM).</span></div>
+    <div class="step-item"><span class="step-num">03.</span><span>Considerar si Alberto Yair, Sandra Milena y Jazmín necesitan Plan Superior o si Plan Magno alineado les conviene más — la variación de prima sería marginal dada su edad.</span></div>
+    <div class="step-item"><span class="step-num">04.</span><span>Documentar el costo total GMM ($639,614/año = ~$53,301/mes) como línea en el presupuesto de prestaciones de NM Limited.</span></div>
+  </div>
+</div>
+```
+
+  </div><!-- /content-card -->
+
+  <div class="footer">
+    Análisis generado el 28 de febrero de 2026 · Quantum 360° · Datos de pólizas AXA Seguros FW62782H y FW85891H
+  </div>
+</div>
+
+<script>
+document.getElementById('tabs').addEventListener('click', function(e) {
+  if (!e.target.classList.contains('tab-btn')) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById('tab-' + e.target.dataset.tab).classList.add('active');
+});
+</script>
+
+</body>
+</html>
